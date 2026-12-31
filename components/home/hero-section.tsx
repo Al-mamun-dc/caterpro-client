@@ -59,7 +59,7 @@ export default function HeroSection() {
               className="pointer-events-none absolute -inset-3 hidden rounded-[2rem] border border-[#C5A059]/40 lg:block"
             />
 
-            <div className="relative aspect-4/3 w-full overflow-hidden rounded-3xl border border-[#143D2B]/10 bg-[#143D2B] shadow-[0_24px_56px_rgba(20,61,43,0.14)] sm:aspect-[16/11] lg:aspect-[5/4]">
+            <div className="relative aspect-4/3 w-full overflow-hidden rounded-3xl border border-[#143D2B]/10 bg-[#143D2B] shadow-[0_24px_56px_rgba(20,61,43,0.14)] sm:aspect-16/11 lg:aspect-5/4">
               <Image
                 src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1400&q=80"
                 alt="Elegantly arranged catering table at a celebration event"
