@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button"
 
 export default function HeroSection() {
   return (
-    <main className="w-full bg-[#FBF9F5]">
+    <div className="w-full bg-[#FBF9F5]">
       <section className="mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-6">
@@ -72,6 +72,6 @@ export default function HeroSection() {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   )
 }
