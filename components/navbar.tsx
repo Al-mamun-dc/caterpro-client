@@ -15,6 +15,7 @@ import { toast } from "react-toastify"
 
 import { Button } from "@/components/ui/button"
 import { authClient } from "@/lib/auth-client"
+import { getRoleDashboardPath } from "@/lib/dashboard-nav"
 import { cn } from "@/lib/utils"
 
 type NavUser = {
@@ -153,9 +154,11 @@ function GuestActions({ onNavigate }: { onNavigate?: () => void }) {
 
 function ProfileDropdown({
   user,
+  dashboardHref,
   onLogout,
 }: {
   user: NavUser
+  dashboardHref: string
   onLogout: () => void
 }) {
   return (
@@ -193,7 +196,7 @@ function ProfileDropdown({
             </div>
             <Menu.Separator className="my-1 h-px bg-[#143D2B]/10" />
             <Menu.Item
-              render={<Link href="/dashboard" />}
+              render={<Link href={dashboardHref} />}
               className="flex cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm text-[#143D2B] transition-colors outline-none data-[highlighted]:bg-[#143D2B]/10"
             >
               <LayoutDashboard
@@ -221,6 +224,7 @@ export function Navbar() {
   const pathname = usePathname()
   const { data: session } = authClient.useSession()
   const user = session?.user ?? null
+  const dashboardHref = getRoleDashboardPath(user?.role)
   const [mobileOpen, setMobileOpen] = React.useState(false)
 
   React.useEffect(() => {
@@ -245,6 +249,8 @@ export function Navbar() {
       toast.error("Unable to sign out. Please try again.")
     }
   }, [])
+
+  if (pathname.startsWith("/dashboard")) return null
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-[#143D2B]/10 bg-[#FBF9F5]/95 shadow-[0_1px_10px_rgba(20,61,43,0.05)] backdrop-blur-md">
@@ -278,7 +284,11 @@ export function Navbar() {
         <div className="flex shrink-0 items-center gap-2">
           <div className="hidden md:block">
             {user ? (
-              <ProfileDropdown user={user} onLogout={handleLogout} />
+              <ProfileDropdown
+                user={user}
+                dashboardHref={dashboardHref}
+                onLogout={handleLogout}
+              />
             ) : (
               <GuestActions />
             )}
@@ -353,7 +363,7 @@ export function Navbar() {
                     </div>
                   </div>
                   <Link
-                    href="/dashboard"
+                    href={dashboardHref}
                     onClick={() => setMobileOpen(false)}
                     className="flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-sm font-medium text-[#143D2B] transition-colors duration-200 hover:bg-[#143D2B]/5"
                   >

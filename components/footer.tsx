@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import Link from "next/link"
+import { usePathname } from "next/navigation"
 import { Mail, MapPin, Phone } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
@@ -132,6 +133,9 @@ function FooterLinkList({
 }
 
 export function Footer({ year }: { year: number }) {
+  const pathname = usePathname()
+  if (pathname.startsWith("/dashboard")) return null
+
   return (
     <footer className="w-full border-t border-[#C5A059]/30 bg-[#143D2B] text-[#F7F2E7]">
       <div className="mx-auto grid w-full max-w-7xl gap-10 px-4 py-14 sm:grid-cols-2 sm:px-6 lg:grid-cols-12 lg:gap-8 lg:py-16">

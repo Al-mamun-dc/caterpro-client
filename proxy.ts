@@ -24,10 +24,9 @@ export async function proxy(request: NextRequest) {
     return NextResponse.redirect(loginUrl)
   }
 
-  return new NextResponse("Forbidden", {
-    status: 403,
-    headers: { "Content-Type": "text/plain; charset=utf-8" },
-  })
+  const unauthorizedUrl = new URL("/dashboard/unauthorized", request.url)
+  unauthorizedUrl.searchParams.set("from", `${pathname}${search}`)
+  return NextResponse.redirect(unauthorizedUrl)
 }
 
 export const config = {

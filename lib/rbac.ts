@@ -3,9 +3,9 @@ import { NextResponse } from "next/server"
 import { redirect } from "next/navigation"
 
 import { auth } from "@/lib/auth"
+import { ROLES, isRole, type Role } from "@/lib/roles"
 
-export const ROLES = ["Customer", "Catering Manager", "Admin"] as const
-export type Role = (typeof ROLES)[number]
+export { ROLES, isRole, type Role }
 export type AccessScope = "customer" | "manager" | "admin"
 
 /** Hierarchical permissions: higher roles include lower scopes. */
@@ -13,12 +13,6 @@ export const ROLE_SCOPES: Record<Role, readonly AccessScope[]> = {
   Customer: ["customer"],
   "Catering Manager": ["customer", "manager"],
   Admin: ["customer", "manager", "admin"],
-}
-
-export function isRole(value: unknown): value is Role {
-  return (
-    typeof value === "string" && (ROLES as readonly string[]).includes(value)
-  )
 }
 
 export type RoutePolicy =
@@ -49,14 +43,19 @@ const PROTECTED_PREFIXES: ReadonlyArray<{
   scope: AccessScope
 }> = [
   { prefix: "/dashboard/admin", scope: "admin" },
+  { prefix: "/dashboard/catering-manager", scope: "manager" },
   { prefix: "/dashboard/manager", scope: "manager" },
   { prefix: "/dashboard", scope: "customer" },
   { prefix: "/api/admin", scope: "admin" },
   { prefix: "/api/manager", scope: "manager" },
+  { prefix: "/api/dashboard", scope: "customer" },
 ]
 
 export function getRoutePolicy(pathname: string): RoutePolicy {
-  const path = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname
+  // Route URLs use mixed case (/dashboard/Admin); match prefixes case-insensitively.
+  const path = (
+    pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname
+  ).toLowerCase()
 
   if (
     PUBLIC_PATHS.has(path) ||

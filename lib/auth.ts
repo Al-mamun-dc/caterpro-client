@@ -8,6 +8,9 @@ import { isValidEmail, isValidPhone } from "@/lib/registration-validation"
 const client = new MongoClient(process.env.BETTER_AUTH_DB_URI as string)
 const db = client.db("caterpro")
 
+/** Shared database handle for server-side dashboard reads (same connection as Better Auth). */
+export { db as cateringDb }
+
 const googleClientId = process.env.GOOGLE_CLIENT_ID
 const googleClientSecret = process.env.GOOGLE_CLIENT_SECRET
 
