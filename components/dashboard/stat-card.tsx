@@ -2,10 +2,22 @@ import type { LucideIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 
+export type StatAccent = "emerald" | "amber" | "sky" | "rose" | "violet" | "slate"
+
+const ACCENT_STYLES: Record<StatAccent, string> = {
+  emerald: "bg-emerald-50 text-emerald-700",
+  amber: "bg-amber-50 text-amber-700",
+  sky: "bg-sky-50 text-sky-700",
+  rose: "bg-rose-50 text-rose-700",
+  violet: "bg-violet-50 text-violet-700",
+  slate: "bg-slate-100 text-slate-700",
+}
+
 type StatCardProps = {
   label: string
   value: string | number
   icon: LucideIcon
+  accent?: StatAccent
   hint?: string
   className?: string
 }
@@ -14,13 +26,14 @@ export function StatCard({
   label,
   value,
   icon: Icon,
+  accent = "emerald",
   hint,
   className,
 }: StatCardProps) {
   return (
     <div
       className={cn(
-        "flex h-full min-h-40 flex-col justify-between rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6",
+        "flex h-full min-h-44 flex-col justify-between rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6",
         className
       )}
     >
@@ -33,7 +46,12 @@ export function StatCard({
             {value}
           </p>
         </div>
-        <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-emerald-50 text-emerald-700">
+        <span
+          className={cn(
+            "flex size-10 shrink-0 items-center justify-center rounded-lg",
+            ACCENT_STYLES[accent]
+          )}
+        >
           <Icon className="size-5" aria-hidden="true" />
         </span>
       </div>

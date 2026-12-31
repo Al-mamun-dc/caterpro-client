@@ -10,7 +10,10 @@ type RecentBookingsTableProps = {
   bookings: DashboardBooking[]
   title?: string
   viewAllHref?: string
+  viewAllLabel?: string
   showCustomer?: boolean
+  showPaymentStatus?: boolean
+  amountFormatter?: (value: number | null) => string
   emptyTitle?: string
   emptyDescription?: string
 }
@@ -19,7 +22,10 @@ export function RecentBookingsTable({
   bookings,
   title = "Recent Bookings",
   viewAllHref,
+  viewAllLabel = "View All Bookings",
   showCustomer = false,
+  showPaymentStatus = false,
+  amountFormatter = formatAmount,
   emptyTitle = "No bookings yet",
   emptyDescription = "Bookings will appear here once records are available in the database.",
 }: RecentBookingsTableProps) {
@@ -42,7 +48,7 @@ export function RecentBookingsTable({
             size="sm"
             className="rounded-lg border-emerald-200 text-xs font-semibold text-emerald-700 hover:bg-emerald-50 hover:text-emerald-800"
           >
-            View All Bookings
+            {viewAllLabel}
           </Button>
         ) : null}
       </div>
@@ -53,7 +59,11 @@ export function RecentBookingsTable({
         </div>
       ) : (
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[720px] text-left text-sm">
+          <table
+            className={`w-full text-left text-sm ${
+              showPaymentStatus ? "min-w-[860px]" : "min-w-[720px]"
+            }`}
+          >
             <thead className="bg-slate-50 text-xs font-medium tracking-wide text-slate-500 uppercase">
               <tr>
                 <th className="px-5 py-3 font-medium">Booking ID</th>
@@ -65,6 +75,9 @@ export function RecentBookingsTable({
                 <th className="px-5 py-3 font-medium">Guest Count</th>
                 <th className="px-5 py-3 font-medium">Total Amount</th>
                 <th className="px-5 py-3 font-medium">Booking Status</th>
+                {showPaymentStatus ? (
+                  <th className="px-5 py-3 font-medium">Payment Status</th>
+                ) : null}
                 <th className="px-5 py-3 font-medium">Action</th>
               </tr>
             </thead>
@@ -89,11 +102,16 @@ export function RecentBookingsTable({
                     {booking.guestCount ?? "—"}
                   </td>
                   <td className="px-5 py-3.5 tabular-nums text-slate-900">
-                    {formatAmount(booking.totalAmount)}
+                    {amountFormatter(booking.totalAmount)}
                   </td>
                   <td className="px-5 py-3.5">
                     <StatusBadge status={booking.status} />
                   </td>
+                  {showPaymentStatus ? (
+                    <td className="px-5 py-3.5">
+                      <StatusBadge status={booking.paymentStatus ?? "Not Set"} />
+                    </td>
+                  ) : null}
                   <td className="px-5 py-3.5">
                     {viewAllHref ? (
                       <Link

@@ -36,7 +36,8 @@ const PUBLIC_API_PREFIXES = ["/api/auth/"]
 /**
  * Protected namespaces, longest prefix wins.
  * `/dashboard` is the protected page referenced by `components/navbar.tsx`.
- * Admin/Manager prefixes enforce role-scoped access without creating routes.
+ * `/dashboard/manager` is the assignment's canonical Catering Manager route;
+ * `/dashboard/catering-manager` remains protected as a backward-compatible alias.
  */
 const PROTECTED_PREFIXES: ReadonlyArray<{
   prefix: string

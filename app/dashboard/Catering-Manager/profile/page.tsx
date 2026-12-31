@@ -1,12 +1,8 @@
-import { ProfileView } from "@/components/dashboard/profile-view"
+import { redirect } from "next/navigation"
 
 export const dynamic = "force-dynamic"
 
-export default function ManagerProfilePage() {
-  return (
-    <ProfileView
-      role="Catering Manager"
-      callbackURL="/dashboard/Catering-Manager/profile"
-    />
-  )
+/** Backward-compatible alias redirecting to the canonical manager profile. */
+export default function LegacyManagerProfilePage() {
+  redirect("/dashboard/manager/profile")
 }

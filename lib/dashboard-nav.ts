@@ -24,7 +24,7 @@ export type DashboardNavItem = {
 
 export const ROLE_DASHBOARD_PATH: Record<Role, string> = {
   Customer: "/dashboard/Customer",
-  "Catering Manager": "/dashboard/Catering-Manager",
+  "Catering Manager": "/dashboard/manager",
   Admin: "/dashboard/Admin",
 }
 
@@ -58,43 +58,43 @@ export const DASHBOARD_NAV: Record<Role, readonly DashboardNavItem[]> = {
   "Catering Manager": [
     {
       label: "Overview",
-      href: "/dashboard/Catering-Manager",
+      href: "/dashboard/manager",
       section: "overview",
       icon: LayoutDashboard,
     },
     {
       label: "Manage Packages",
-      href: "/dashboard/Catering-Manager/manage-packages",
+      href: "/dashboard/manager/manage-packages",
       section: "manage-packages",
       icon: Package,
     },
     {
       label: "Manage Menus",
-      href: "/dashboard/Catering-Manager/manage-menus",
+      href: "/dashboard/manager/manage-menus",
       section: "manage-menus",
       icon: UtensilsCrossed,
     },
     {
       label: "Booking Requests",
-      href: "/dashboard/Catering-Manager/booking-requests",
+      href: "/dashboard/manager/booking-requests",
       section: "booking-requests",
       icon: ClipboardList,
     },
     {
       label: "Confirmed Bookings",
-      href: "/dashboard/Catering-Manager/confirmed-bookings",
+      href: "/dashboard/manager/confirmed-bookings",
       section: "confirmed-bookings",
       icon: CalendarCheck2,
     },
     {
       label: "Completed Events",
-      href: "/dashboard/Catering-Manager/completed-events",
+      href: "/dashboard/manager/completed-events",
       section: "completed-events",
       icon: CheckCircle2,
     },
     {
       label: "Profile",
-      href: "/dashboard/Catering-Manager/profile",
+      href: "/dashboard/manager/profile",
       section: "profile",
       icon: UserRound,
     },
