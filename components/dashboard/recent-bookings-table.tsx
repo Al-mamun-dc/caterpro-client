@@ -24,13 +24,13 @@ export function RecentBookingsTable({
   emptyDescription = "Bookings will appear here once records are available in the database.",
 }: RecentBookingsTableProps) {
   return (
-    <section className="rounded-xl border border-[#143D2B]/10 bg-white shadow-[0_1px_3px_rgba(20,61,43,0.04)]">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#143D2B]/10 px-5 py-4">
-        <div>
-          <h2 className="text-base font-semibold text-[#143D2B]">
+    <section className="rounded-xl border border-slate-200 bg-white shadow-sm">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 px-5 py-4 sm:px-6 sm:py-5">
+        <div className="min-w-0">
+          <h2 className="text-base font-semibold text-slate-900">
             {title}
           </h2>
-          <p className="mt-0.5 text-xs text-[#6C776F]">
+          <p className="mt-0.5 text-xs text-slate-500">
             Latest booking records from the database
           </p>
         </div>
@@ -40,7 +40,7 @@ export function RecentBookingsTable({
             render={<Link href={viewAllHref} />}
             variant="outline"
             size="sm"
-            className="rounded-lg border-[#143D2B]/20 text-xs font-medium text-[#143D2B] hover:bg-[#143D2B]/5"
+            className="rounded-lg border-emerald-200 text-xs font-semibold text-emerald-700 hover:bg-emerald-50 hover:text-emerald-800"
           >
             View All Bookings
           </Button>
@@ -48,13 +48,13 @@ export function RecentBookingsTable({
       </div>
 
       {bookings.length === 0 ? (
-        <div className="p-5">
+        <div className="p-5 sm:p-6">
           <EmptyState title={emptyTitle} description={emptyDescription} />
         </div>
       ) : (
         <div className="overflow-x-auto">
           <table className="w-full min-w-[720px] text-left text-sm">
-            <thead className="bg-[#FBF9F5] text-xs font-medium tracking-wide text-[#6C776F] uppercase">
+            <thead className="bg-slate-50 text-xs font-medium tracking-wide text-slate-500 uppercase">
               <tr>
                 <th className="px-5 py-3 font-medium">Booking ID</th>
                 {showCustomer ? (
@@ -68,27 +68,27 @@ export function RecentBookingsTable({
                 <th className="px-5 py-3 font-medium">Action</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#143D2B]/8">
+            <tbody className="divide-y divide-slate-200">
               {bookings.map((booking) => (
-                <tr key={booking.id} className="hover:bg-[#FBF9F5]/70">
-                  <td className="px-5 py-3.5 font-mono text-xs text-[#4A5750]">
+                <tr key={booking.id} className="hover:bg-slate-50">
+                  <td className="px-5 py-3.5 font-mono text-xs text-slate-600">
                     {booking.id.slice(-8)}
                   </td>
                   {showCustomer ? (
-                    <td className="px-5 py-3.5 text-[#143D2B]">
+                    <td className="px-5 py-3.5 text-slate-900">
                       {booking.customerName}
                     </td>
                   ) : null}
-                  <td className="px-5 py-3.5 text-[#143D2B]">
+                  <td className="px-5 py-3.5 text-slate-900">
                     {booking.packageName}
                   </td>
-                  <td className="px-5 py-3.5 text-[#4A5750]">
+                  <td className="px-5 py-3.5 text-slate-600">
                     {formatDate(booking.eventDate)}
                   </td>
-                  <td className="px-5 py-3.5 tabular-nums text-[#4A5750]">
+                  <td className="px-5 py-3.5 tabular-nums text-slate-600">
                     {booking.guestCount ?? "—"}
                   </td>
-                  <td className="px-5 py-3.5 tabular-nums text-[#143D2B]">
+                  <td className="px-5 py-3.5 tabular-nums text-slate-900">
                     {formatAmount(booking.totalAmount)}
                   </td>
                   <td className="px-5 py-3.5">
@@ -98,12 +98,12 @@ export function RecentBookingsTable({
                     {viewAllHref ? (
                       <Link
                         href={viewAllHref}
-                        className="text-xs font-semibold text-[#143D2B] underline-offset-4 hover:text-[#B68C45] hover:underline"
+                        className="text-xs font-semibold text-emerald-700 underline-offset-4 hover:text-emerald-800 hover:underline"
                       >
                         View
                       </Link>
                     ) : (
-                      <span className="text-xs text-[#6C776F]">—</span>
+                      <span className="text-xs text-slate-500">—</span>
                     )}
                   </td>
                 </tr>

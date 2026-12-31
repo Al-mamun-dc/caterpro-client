@@ -67,8 +67,8 @@ export default async function AdminSectionPage({
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="text-2xl font-semibold text-[#143D2B]">{pageTitle}</h2>
-        <p className="mt-1 text-sm text-[#6C776F]">
+        <h2 className="text-2xl font-semibold text-slate-900">{pageTitle}</h2>
+        <p className="mt-1 text-sm text-slate-500">
           {section === "manage-users" || userRole
             ? "Accounts loaded from the database. Only Admins can change user roles."
             : "Database-backed records for this management section."}

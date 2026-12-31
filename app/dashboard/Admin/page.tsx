@@ -68,13 +68,13 @@ export default async function AdminDashboardPage() {
   return (
     <div className="space-y-6">
       <div>
-        <p className="text-xs font-semibold tracking-[0.16em] text-[#B68C45] uppercase">
+        <p className="text-xs font-semibold tracking-[0.16em] text-emerald-700 uppercase">
           Admin Workspace
         </p>
-        <h2 className="mt-1 text-2xl font-semibold text-[#143D2B]">
+        <h2 className="mt-1 text-2xl font-semibold text-slate-900">
           Welcome back, {firstName}
         </h2>
-        <p className="mt-1 text-sm text-[#6C776F]">
+        <p className="mt-1 text-sm text-slate-500">
           Platform-wide accounts, roles, packages, and bookings at a glance.
         </p>
       </div>
@@ -87,7 +87,7 @@ export default async function AdminDashboardPage() {
         />
       ) : null}
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         <StatCard label="Total Users" value={userStats.totalUsers} icon={Users} />
         <StatCard
           label="Total Customers"

@@ -16,13 +16,13 @@ export async function ProfileView({
   return (
     <div className="space-y-6">
       <div>
-        <p className="text-xs font-semibold tracking-[0.16em] text-[#B68C45] uppercase">
+        <p className="text-xs font-semibold tracking-[0.16em] text-emerald-700 uppercase">
           Account Settings
         </p>
-        <h2 className="mt-1 text-2xl font-semibold text-[#143D2B]">
+        <h2 className="mt-1 text-2xl font-semibold text-slate-900">
           My Profile
         </h2>
-        <p className="mt-1 text-sm text-[#6C776F]">
+        <p className="mt-1 text-sm text-slate-500">
           View and update your personal account information.
         </p>
       </div>

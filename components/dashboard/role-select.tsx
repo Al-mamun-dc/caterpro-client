@@ -64,7 +64,7 @@ export function RoleSelect({ userId, role, disabled = false }: RoleSelectProps) 
       onChange={handleChange}
       disabled={disabled || saving}
       className={cn(
-        "h-8 rounded-lg border border-[#143D2B]/20 bg-white px-2 text-xs font-medium text-[#143D2B] outline-none focus-visible:border-[#B68C45] focus-visible:ring-2 focus-visible:ring-[#B68C45]/30 disabled:cursor-not-allowed disabled:opacity-60"
+        "h-8 rounded-lg border border-slate-300 bg-white px-2 text-xs font-medium text-slate-900 outline-none focus-visible:border-emerald-600 focus-visible:ring-2 focus-visible:ring-emerald-600/30 disabled:cursor-not-allowed disabled:opacity-60"
       )}
     >
       {ROLES.map((option) => (

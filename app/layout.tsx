@@ -26,6 +26,7 @@ export default function RootLayout({
       suppressHydrationWarning
       className={cn(
         "antialiased",
+        "light",
         fontMono.variable,
         "font-sans",
         geist.variable

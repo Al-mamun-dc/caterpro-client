@@ -33,8 +33,8 @@ export default async function CustomerSectionPage({
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="text-2xl font-semibold text-[#143D2B]">My Bookings</h2>
-        <p className="mt-1 text-sm text-[#6C776F]">
+        <h2 className="text-2xl font-semibold text-slate-900">My Bookings</h2>
+        <p className="mt-1 text-sm text-slate-500">
           All booking records associated with your account.
         </p>
       </div>

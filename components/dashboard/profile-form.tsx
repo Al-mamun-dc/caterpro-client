@@ -118,14 +118,14 @@ export function ProfileForm({ user }: { user: ProfileUser }) {
 
   return (
     <div className="grid gap-6 lg:grid-cols-3">
-      <section className="rounded-xl border border-[#143D2B]/10 bg-white p-6 shadow-[0_1px_3px_rgba(20,61,43,0.04)] lg:col-span-1">
-        <h2 className="text-base font-semibold text-[#143D2B]">Account</h2>
-        <p className="mt-1 text-xs text-[#6C776F]">
+      <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm lg:col-span-1">
+        <h2 className="text-base font-semibold text-slate-900">Account</h2>
+        <p className="mt-1 text-xs text-slate-500">
           Information associated with your CaterPro account
         </p>
 
         <div className="mt-6 flex flex-col items-center text-center">
-          <span className="flex size-24 items-center justify-center overflow-hidden rounded-full bg-[#143D2B]/10 text-3xl font-semibold text-[#143D2B] ring-1 ring-[#143D2B]/15">
+          <span className="flex size-24 items-center justify-center overflow-hidden rounded-full bg-emerald-50 text-3xl font-semibold text-emerald-700 ring-1 ring-slate-200">
             {image.trim() ? (
               // eslint-disable-next-line @next/next/no-img-element -- arbitrary user avatar URLs are not configured in next.config.ts
               <img
@@ -138,41 +138,41 @@ export function ProfileForm({ user }: { user: ProfileUser }) {
               initial
             )}
           </span>
-          <p className="mt-4 text-lg font-semibold text-[#143D2B]">
+          <p className="mt-4 text-lg font-semibold text-slate-900">
             {user.name || "Account"}
           </p>
-          <span className="mt-1 inline-flex items-center rounded-full bg-[#143D2B]/8 px-3 py-0.5 text-xs font-medium text-[#143D2B]">
+          <span className="mt-1 inline-flex items-center rounded-full bg-emerald-50 px-3 py-0.5 text-xs font-medium text-emerald-800">
             {ROLE_LABEL[user.role]}
           </span>
         </div>
 
-        <dl className="mt-6 space-y-4 border-t border-[#143D2B]/10 pt-5 text-sm">
+        <dl className="mt-6 space-y-4 border-t border-slate-200 pt-5 text-sm">
           <div>
-            <dt className="text-xs font-medium text-[#6C776F] uppercase">
+            <dt className="text-xs font-medium text-slate-500 uppercase">
               Email Address
             </dt>
-            <dd className="mt-1 break-all text-[#143D2B]">{user.email}</dd>
+            <dd className="mt-1 break-all text-slate-900">{user.email}</dd>
           </div>
           <div>
-            <dt className="text-xs font-medium text-[#6C776F] uppercase">
+            <dt className="text-xs font-medium text-slate-500 uppercase">
               Account Created
             </dt>
-            <dd className="mt-1 text-[#143D2B]">{formatDate(user.createdAt)}</dd>
+            <dd className="mt-1 text-slate-900">{formatDate(user.createdAt)}</dd>
           </div>
           <div>
-            <dt className="text-xs font-medium text-[#6C776F] uppercase">
+            <dt className="text-xs font-medium text-slate-500 uppercase">
               User Role
             </dt>
-            <dd className="mt-1 text-[#143D2B]">{ROLE_LABEL[user.role]}</dd>
+            <dd className="mt-1 text-slate-900">{ROLE_LABEL[user.role]}</dd>
           </div>
         </dl>
       </section>
 
-      <section className="rounded-xl border border-[#143D2B]/10 bg-white p-6 shadow-[0_1px_3px_rgba(20,61,43,0.04)] lg:col-span-2">
-        <h2 className="text-base font-semibold text-[#143D2B]">
+      <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm lg:col-span-2">
+        <h2 className="text-base font-semibold text-slate-900">
           Edit Profile
         </h2>
-        <p className="mt-1 text-xs text-[#6C776F]">
+        <p className="mt-1 text-xs text-slate-500">
           Update your basic account information. Your role and email address
           cannot be changed here.
         </p>
@@ -181,7 +181,7 @@ export function ProfileForm({ user }: { user: ProfileUser }) {
           <div>
             <label
               htmlFor="profile-name"
-              className="mb-1.5 block text-sm font-medium text-[#143D2B]"
+              className="mb-1.5 block text-sm font-medium text-slate-900"
             >
               Full Name
             </label>
@@ -192,7 +192,7 @@ export function ProfileForm({ user }: { user: ProfileUser }) {
               onChange={(event) => setName(event.target.value)}
               maxLength={100}
               autoComplete="name"
-              className="h-10 border-[#143D2B]/20 bg-white px-3"
+              className="h-10 border-slate-300 bg-white px-3"
               required
             />
           </div>
@@ -200,7 +200,7 @@ export function ProfileForm({ user }: { user: ProfileUser }) {
           <div>
             <label
               htmlFor="profile-email"
-              className="mb-1.5 block text-sm font-medium text-[#143D2B]"
+              className="mb-1.5 block text-sm font-medium text-slate-900"
             >
               Email Address
             </label>
@@ -209,9 +209,9 @@ export function ProfileForm({ user }: { user: ProfileUser }) {
               value={user.email}
               readOnly
               disabled
-              className="h-10 border-[#143D2B]/15 bg-[#FBF9F5] px-3"
+              className="h-10 border-slate-300 bg-slate-50 px-3"
             />
-            <p className="mt-1 text-xs text-[#6C776F]">
+            <p className="mt-1 text-xs text-slate-500">
               Email changes are not supported.
             </p>
           </div>
@@ -219,7 +219,7 @@ export function ProfileForm({ user }: { user: ProfileUser }) {
           <div>
             <label
               htmlFor="profile-phone"
-              className="mb-1.5 block text-sm font-medium text-[#143D2B]"
+              className="mb-1.5 block text-sm font-medium text-slate-900"
             >
               Phone Number
             </label>
@@ -231,14 +231,14 @@ export function ProfileForm({ user }: { user: ProfileUser }) {
               onChange={(event) => setPhone(event.target.value)}
               placeholder="+1 555 123 4567"
               autoComplete="tel"
-              className="h-10 border-[#143D2B]/20 bg-white px-3"
+              className="h-10 border-slate-300 bg-white px-3"
             />
           </div>
 
           <div>
             <label
               htmlFor="profile-image"
-              className="mb-1.5 block text-sm font-medium text-[#143D2B]"
+              className="mb-1.5 block text-sm font-medium text-slate-900"
             >
               Profile Image URL
             </label>
@@ -249,9 +249,9 @@ export function ProfileForm({ user }: { user: ProfileUser }) {
               value={image}
               onChange={(event) => setImage(event.target.value)}
               placeholder="https://example.com/avatar.jpg"
-              className="h-10 border-[#143D2B]/20 bg-white px-3"
+              className="h-10 border-slate-300 bg-white px-3"
             />
-            <p className="mt-1 text-xs text-[#6C776F]">
+            <p className="mt-1 text-xs text-slate-500">
               No image upload service is configured. Paste an http(s) image URL
               or leave blank to remove your image.
             </p>
@@ -266,11 +266,11 @@ export function ProfileForm({ user }: { user: ProfileUser }) {
             </p>
           ) : null}
 
-          <div className="flex justify-end border-t border-[#143D2B]/10 pt-4">
+          <div className="flex justify-end border-t border-slate-200 pt-4">
             <Button
               type="submit"
               disabled={saving || !hasChanges}
-              className="h-10 cursor-pointer rounded-lg bg-[#143D2B] px-5 text-sm font-semibold text-[#FBF9F5] hover:bg-[#0F3123] hover:text-[#FBF9F5]"
+              className="h-10 cursor-pointer rounded-lg bg-emerald-600 px-5 text-sm font-semibold text-white hover:bg-emerald-700 hover:text-white"
             >
               <Save className="size-4" aria-hidden="true" />
               {saving ? "Saving…" : "Save Changes"}

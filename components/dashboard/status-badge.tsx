@@ -10,7 +10,7 @@ const STATUS_STYLES: Record<string, string> = {
 export function StatusBadge({ status }: { status: string }) {
   const style =
     STATUS_STYLES[status] ??
-    "bg-[#143D2B]/5 text-[#4A5750] ring-[#143D2B]/10"
+    "bg-slate-100 text-slate-600 ring-slate-200"
 
   return (
     <span

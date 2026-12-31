@@ -19,24 +19,24 @@ export function EmptyState({
   tone = "default",
 }: EmptyStateProps) {
   return (
-    <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-[#143D2B]/20 bg-white/70 px-6 py-12 text-center">
+    <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-slate-300 bg-white px-6 py-12 text-center">
       <span
         className={
           tone === "error"
             ? "flex size-12 items-center justify-center rounded-full bg-rose-50 text-rose-700"
-            : "flex size-12 items-center justify-center rounded-full bg-[#143D2B]/8 text-[#143D2B]"
+            : "flex size-12 items-center justify-center rounded-full bg-emerald-50 text-emerald-700"
         }
       >
         <Icon className="size-6" aria-hidden="true" />
       </span>
-      <h3 className="mt-4 text-sm font-semibold text-[#143D2B]">{title}</h3>
-      <p className="mt-1.5 max-w-md text-sm text-[#6C776F]">{description}</p>
+      <h3 className="mt-4 text-sm font-semibold text-slate-900">{title}</h3>
+      <p className="mt-1.5 max-w-md text-sm text-slate-500">{description}</p>
       {action ? (
         <Button
           nativeButton={false}
           render={<Link href={action.href} />}
           size="sm"
-          className="mt-5 rounded-lg bg-[#143D2B] px-4 text-[#FBF9F5] transition-colors hover:bg-[#0F3123] hover:text-[#FBF9F5]"
+          className="mt-5 rounded-lg bg-emerald-600 px-4 text-white transition-colors hover:bg-emerald-700 hover:text-white"
         >
           {action.label}
         </Button>

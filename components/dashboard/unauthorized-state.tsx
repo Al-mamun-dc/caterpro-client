@@ -18,20 +18,20 @@ export function DashboardUnauthorized({
 
   return (
     <div className="flex min-h-[60vh] items-center justify-center px-4 py-12">
-      <div className="w-full max-w-md rounded-2xl border border-[#143D2B]/10 bg-white p-8 text-center shadow-[0_8px_30px_rgba(20,61,43,0.06)]">
+      <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-md">
         <span className="mx-auto flex size-14 items-center justify-center rounded-full bg-rose-50 text-rose-700">
           <ShieldAlert className="size-7" aria-hidden="true" />
         </span>
-        <h1 className="mt-5 text-xl font-semibold text-[#143D2B]">
+        <h1 className="mt-5 text-xl font-semibold text-slate-900">
           Access Denied
         </h1>
-        <p className="mt-2 text-sm leading-relaxed text-[#6C776F]">
+        <p className="mt-2 text-sm leading-relaxed text-slate-500">
           You do not have permission to view{" "}
-          {from ? <span className="font-medium text-[#143D2B]">{from}</span> : "this page"}
+          {from ? <span className="font-medium text-slate-900">{from}</span> : "this page"}
           . Your account role only grants access to authorized dashboard areas.
         </p>
         {role ? (
-          <p className="mt-3 text-xs font-medium text-[#B68C45]">
+          <p className="mt-3 text-xs font-medium text-emerald-700">
             Signed in as {role}
           </p>
         ) : null}
@@ -40,7 +40,7 @@ export function DashboardUnauthorized({
             nativeButton={false}
             render={<Link href={homeHref} />}
             size="sm"
-            className="rounded-lg bg-[#143D2B] px-4 text-[#FBF9F5] hover:bg-[#0F3123] hover:text-[#FBF9F5]"
+            className="rounded-lg bg-emerald-600 px-4 text-white hover:bg-emerald-700 hover:text-white"
           >
             {role ? "Go to My Dashboard" : "Return Home"}
           </Button>

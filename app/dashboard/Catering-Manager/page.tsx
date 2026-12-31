@@ -56,13 +56,13 @@ export default async function ManagerDashboardPage() {
   return (
     <div className="space-y-6">
       <div>
-        <p className="text-xs font-semibold tracking-[0.16em] text-[#B68C45] uppercase">
+        <p className="text-xs font-semibold tracking-[0.16em] text-emerald-700 uppercase">
           Catering Manager Workspace
         </p>
-        <h2 className="mt-1 text-2xl font-semibold text-[#143D2B]">
+        <h2 className="mt-1 text-2xl font-semibold text-slate-900">
           Welcome back, {firstName}
         </h2>
-        <p className="mt-1 text-sm text-[#6C776F]">
+        <p className="mt-1 text-sm text-slate-500">
           Track packages, booking requests, and event fulfillment.
         </p>
       </div>
@@ -75,7 +75,7 @@ export default async function ManagerDashboardPage() {
         />
       ) : null}
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         <StatCard label="Total Packages" value={packageCount} icon={Package} />
         <StatCard
           label="Total Booking Requests"
