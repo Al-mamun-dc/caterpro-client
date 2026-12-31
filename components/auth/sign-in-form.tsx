@@ -1,9 +1,9 @@
-
 "use client"
 
 import * as React from "react"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
+import { toast } from "react-toastify"
 
 import { Button } from "@/components/ui/button"
 import { authClient } from "@/lib/auth-client"
@@ -16,7 +16,7 @@ import {
   authLabelClass,
 } from "@/components/auth/auth-shell"
 
-type Status = { tone: "error" | "success"; message: string }
+type Status = { tone: "error"; message: string }
 
 export function SignInForm({ googleEnabled }: { googleEnabled: boolean }) {
   const router = useRouter()
@@ -37,21 +37,25 @@ export function SignInForm({ googleEnabled }: { googleEnabled: boolean }) {
     const normalizedEmail = email.trim()
 
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail)) {
-      setStatus({ tone: "error", message: "Enter a valid email address." })
+      const message = "Enter a valid email address."
+      setStatus({ tone: "error", message })
+      toast.error(message)
       return
     }
 
     if (!password) {
-      setStatus({ tone: "error", message: "Enter your password." })
+      const message = "Enter your password."
+      setStatus({ tone: "error", message })
+      toast.error(message)
       return
     }
 
     setPending(true)
 
     try {
-      const { data, error } = await authClient.signIn.email({
+      const { error } = await authClient.signIn.email({
         email: normalizedEmail,
-        password: password,
+        password,
         rememberMe: true,
         callbackURL: "/",
       })
@@ -66,21 +70,17 @@ export function SignInForm({ googleEnabled }: { googleEnabled: boolean }) {
                 "Unable to sign in right now. Please try again."
 
         setStatus({ tone: "error", message })
+        toast.error(message)
         return
       }
 
-      setStatus({
-        tone: "success",
-        message: "Signed in successfully. Redirecting…",
-      })
-
+      toast.success("Signed in successfully.")
       router.replace("/")
       router.refresh()
     } catch {
-      setStatus({
-        tone: "error",
-        message: "Unable to reach the server. Please try again.",
-      })
+      const message = "Unable to reach the server. Please try again."
+      setStatus({ tone: "error", message })
+      toast.error(message)
     } finally {
       setPending(false)
     }
@@ -96,10 +96,9 @@ export function SignInForm({ googleEnabled }: { googleEnabled: boolean }) {
     })
 
     if (error) {
-      setStatus({
-        tone: "error",
-        message: error.message || "Google sign-in could not be started.",
-      })
+      const message = error.message || "Google sign-in could not be started."
+      setStatus({ tone: "error", message })
+      toast.error(message)
       setPending(false)
     }
   }
@@ -120,9 +119,7 @@ export function SignInForm({ googleEnabled }: { googleEnabled: boolean }) {
         </>
       }
     >
-      {status ? (
-        <AuthAlert tone={status.tone}>{status.message}</AuthAlert>
-      ) : null}
+      {status ? <AuthAlert tone="error">{status.message}</AuthAlert> : null}
 
       <form
         onSubmit={handleSubmit}

@@ -11,6 +11,7 @@ import {
   Menu as MenuIcon,
   X,
 } from "lucide-react"
+import { toast } from "react-toastify"
 
 import { Button } from "@/components/ui/button"
 import { authClient } from "@/lib/auth-client"
@@ -233,7 +234,16 @@ export function Navbar() {
 
   const handleLogout = React.useCallback(async () => {
     setMobileOpen(false)
-    await authClient.signOut()
+    try {
+      const { error } = await authClient.signOut()
+      if (error) {
+        toast.error(error.message || "Unable to sign out. Please try again.")
+        return
+      }
+      toast.success("Signed out successfully.")
+    } catch {
+      toast.error("Unable to sign out. Please try again.")
+    }
   }, [])
 
   return (
