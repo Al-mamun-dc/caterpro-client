@@ -25,7 +25,7 @@ export type DashboardNavItem = {
 export const ROLE_DASHBOARD_PATH: Record<Role, string> = {
   Customer: "/dashboard/Customer",
   "Catering Manager": "/dashboard/manager",
-  Admin: "/dashboard/Admin",
+  Admin: "/dashboard/admin",
 }
 
 export const ROLE_LABEL: Record<Role, string> = {
@@ -102,43 +102,43 @@ export const DASHBOARD_NAV: Record<Role, readonly DashboardNavItem[]> = {
   Admin: [
     {
       label: "Overview",
-      href: "/dashboard/Admin",
+      href: "/dashboard/admin",
       section: "overview",
       icon: LayoutDashboard,
     },
     {
       label: "Manage Users",
-      href: "/dashboard/Admin/manage-users",
+      href: "/dashboard/admin/manage-users",
       section: "manage-users",
       icon: Users,
     },
     {
       label: "Manage Catering Managers",
-      href: "/dashboard/Admin/manage-catering-managers",
+      href: "/dashboard/admin/manage-catering-managers",
       section: "manage-catering-managers",
       icon: UserCog,
     },
     {
       label: "Manage Customers",
-      href: "/dashboard/Admin/manage-customers",
+      href: "/dashboard/admin/manage-customers",
       section: "manage-customers",
       icon: UserRound,
     },
     {
       label: "Manage Packages",
-      href: "/dashboard/Admin/manage-packages",
+      href: "/dashboard/admin/manage-packages",
       section: "manage-packages",
       icon: Package,
     },
     {
       label: "Manage Bookings",
-      href: "/dashboard/Admin/manage-bookings",
+      href: "/dashboard/admin/manage-bookings",
       section: "manage-bookings",
       icon: CalendarClock,
     },
     {
       label: "Profile",
-      href: "/dashboard/Admin/profile",
+      href: "/dashboard/admin/profile",
       section: "profile",
       icon: UserRound,
     },

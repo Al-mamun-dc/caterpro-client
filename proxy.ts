@@ -3,8 +3,30 @@ import type { NextRequest } from "next/server"
 
 import { authorizeRoute, getRoutePolicy } from "@/lib/rbac"
 
+/**
+ * Legacy mixed-case `/dashboard/Admin*` URLs redirect to the canonical
+ * lowercase route (including sections and profile). The filesystem is
+ * case-insensitive on some platforms, so redirecting in proxy avoids a loop.
+ */
+function canonicalAdminRedirect(
+  pathname: string,
+  search: string,
+  requestUrl: string
+): NextResponse | null {
+  if (!/^\/dashboard\/Admin(?:\/|$)/.test(pathname)) return null
+  const target = pathname.replace(/^\/dashboard\/Admin/, "/dashboard/admin")
+  return NextResponse.redirect(new URL(`${target}${search}`, requestUrl), 308)
+}
+
 export async function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl
+  const redirectResponse = canonicalAdminRedirect(
+    pathname,
+    search,
+    request.url
+  )
+  if (redirectResponse) return redirectResponse
+
   const policy = getRoutePolicy(pathname)
   if (policy.public) return NextResponse.next()
 

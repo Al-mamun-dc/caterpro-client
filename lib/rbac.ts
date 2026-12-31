@@ -34,10 +34,10 @@ const PUBLIC_PATHS = new Set([
 const PUBLIC_API_PREFIXES = ["/api/auth/"]
 
 /**
- * Protected namespaces, longest prefix wins.
+ * Protected namespaces, longest prefix wins (matched case-insensitively).
  * `/dashboard` is the protected page referenced by `components/navbar.tsx`.
- * `/dashboard/manager` is the assignment's canonical Catering Manager route;
- * `/dashboard/catering-manager` remains protected as a backward-compatible alias.
+ * `/dashboard/admin` and `/dashboard/manager` are the canonical role routes;
+ * legacy mixed-case paths stay protected as backward-compatible aliases.
  */
 const PROTECTED_PREFIXES: ReadonlyArray<{
   prefix: string
@@ -53,7 +53,7 @@ const PROTECTED_PREFIXES: ReadonlyArray<{
 ]
 
 export function getRoutePolicy(pathname: string): RoutePolicy {
-  // Route URLs use mixed case (/dashboard/Admin); match prefixes case-insensitively.
+  // Match route prefixes case-insensitively so legacy aliases stay protected.
   const path = (
     pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname
   ).toLowerCase()
